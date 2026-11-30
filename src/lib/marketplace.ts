@@ -12,7 +12,7 @@ export const COMMISSION = {
  * list watches, and admins see the full page, so the Exchange can be stocked before launch.
  * Set to true to open it to everyone.
  */
-export const EXCHANGE_LAUNCHED = false;
+export const EXCHANGE_LAUNCHED = true;
 export const EXCHANGE_LAUNCH_LABEL = "Coming this December";
 
 /**
