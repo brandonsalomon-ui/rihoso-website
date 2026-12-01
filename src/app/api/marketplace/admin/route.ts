@@ -7,7 +7,7 @@ import { UserError, approveReturn, getOrder, isAdmin, partialRefund, refundOrder
 import { siteUrl } from "@/lib/stripe";
 import { approvePartner, declinePartner, markFeePaid, setPartnerActive } from "@/lib/repair-partners";
 import { cancelServiceRequest, quoteRepair } from "@/lib/services";
-import { createAdminClient, getUserEmail } from "@/lib/supabase/admin";
+import { createAdminClient, findUserIdByEmail, getUserEmail } from "@/lib/supabase/admin";
 import { getUser } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -56,6 +56,28 @@ export async function POST(request: Request) {
         const sent = await sendWelcomeEmail({ to: email, fullName: m.full_name as string, memberUntil: formatDate(m.period_end as string), base });
         if (!sent.ok) throw new UserError("The email service didn't accept it — try again in a minute.");
         return NextResponse.json({ ok: true, sentTo: email });
+      }
+      case "change_email": {
+        // Moves a person's account (and so their membership) to a new email address, e.g. when a
+        // spouse signed them up with her own email. They sign in with the new address from now on.
+        const next = clean(data.email, 200).toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(next)) throw new UserError("Please enter a valid email address.");
+        const current = (await getUserEmail(id))?.toLowerCase();
+        if (!current) throw new UserError("Couldn't find this person's account.");
+        if (current === next) throw new UserError("That's already their email.");
+        const taken = await findUserIdByEmail(next);
+        if (taken) {
+          throw new UserError(
+            `${next} already has its own rihoso.com account, so it can't be moved there automatically — the two accounts need merging by hand.`
+          );
+        }
+        const { error } = await admin.auth.admin.updateUserById(id, { email: next, email_confirm: true });
+        if (error) throw error;
+        // Keep their announcement preference: if the old address had unsubscribed, so has the new one.
+        const { data: unsub } = await admin.from("email_unsubscribes").select("email").eq("email", current).maybeSingle();
+        if (unsub) await admin.from("email_unsubscribes").upsert({ email: next }, { onConflict: "email", ignoreDuplicates: true });
+        console.info("[admin] email changed", { userId: id, from: current, to: next, by: user.id });
+        return NextResponse.json({ ok: true, email: next });
       }
       case "set_member": {
         const { error } = await admin.from("profiles").update({ is_member: data.value === true }).eq("id", id);
