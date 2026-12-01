@@ -18,6 +18,20 @@ export async function getUserEmail(userId: string) {
   return data.user?.email ?? null;
 }
 
+/** The account id for an email, or null if nobody has signed up with it. */
+export async function findUserIdByEmail(email: string) {
+  const admin = createAdminClient();
+  const normalized = email.trim().toLowerCase();
+  for (let page = 1; page <= 20; page++) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) throw error;
+    const match = data.users.find((u) => u.email?.toLowerCase() === normalized);
+    if (match) return match.id;
+    if (data.users.length < 1000) break;
+  }
+  return null;
+}
+
 /**
  * Finds the account for an email, or creates one (no password; they sign in later with an emailed code).
  * Used where someone pays without signing in first, e.g. sponsoring an event from a QR code.

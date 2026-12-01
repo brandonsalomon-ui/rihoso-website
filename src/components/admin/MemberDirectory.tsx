@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import AdminButton from "@/components/exchange/AdminButton";
+import ChangeEmailButton from "@/components/admin/ChangeEmailButton";
 
 export type DirectoryRow = {
   userId: string | null;
@@ -110,13 +111,16 @@ export default function MemberDirectory({ rows }: { rows: DirectoryRow[] }) {
                   <td className="py-2 pr-4 text-cream-300 whitespace-nowrap">{r.since || "—"}</td>
                   <td className="py-2 pr-4 text-cream-300 whitespace-nowrap">{r.memberUntil || "—"}</td>
                   <td className="py-2 text-right">
-                    {r.canWelcome && r.userId && (
-                      <AdminButton
-                        label="Send welcome letter"
-                        body={{ action: "send_welcome", id: r.userId }}
-                        confirmText={`Send the welcome letter to ${r.name || r.email}? You'll get a blind copy.`}
-                      />
-                    )}
+                    <div className="inline-flex flex-wrap justify-end items-start gap-2">
+                      {r.canWelcome && r.userId && (
+                        <AdminButton
+                          label="Send welcome letter"
+                          body={{ action: "send_welcome", id: r.userId }}
+                          confirmText={`Send the welcome letter to ${r.name || r.email}? You'll get a blind copy.`}
+                        />
+                      )}
+                      {r.userId && <ChangeEmailButton userId={r.userId} name={r.name} email={r.email} />}
+                    </div>
                   </td>
                 </tr>
               ))}
