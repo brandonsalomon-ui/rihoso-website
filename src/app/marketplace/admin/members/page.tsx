@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import ExchangeNav from "@/components/exchange/ExchangeNav";
 import MemberDirectory, { type DirectoryRow } from "@/components/admin/MemberDirectory";
 import MemberEmailComposer, { type AudienceOption } from "@/components/admin/MemberEmailComposer";
+import RetryFailedButton from "@/components/admin/RetryFailedButton";
 import { EVENTS } from "@/lib/events";
 import { audiences, isMember, loadDirectory, recipients, STATUS_LABEL } from "@/lib/member-mail";
 import { isAdmin } from "@/lib/orders";
@@ -142,6 +143,7 @@ export default async function MembersAdminPage() {
                             <>
                               {c.sent_count} of {c.recipient_count}
                               {c.failed_count > 0 && <span className="block text-xs text-red-300">{c.failed_count} failed</span>}
+                              {c.failed_count > 0 && <RetryFailedButton campaignId={c.id} failedCount={c.failed_count} />}
                               {c.skipped_unsubscribed > 0 && <span className="block text-xs text-cream-400">{c.skipped_unsubscribed} unsubscribed, skipped</span>}
                             </>
                           )}
