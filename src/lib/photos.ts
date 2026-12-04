@@ -82,6 +82,31 @@ export const PHOTOS = {
     height: 366,
     focus: "50% 50%",
   },
+  // Rollers Sports Bar & Grill photos — courtesy of Rollers (rollerspvd.com).
+  rollersEntrance: {
+    src: "/photos/rollers-entrance.webp",
+    alt: "The arched doorway into Rollers, glowing purple, with a vintage scoreboard above the crowded bar",
+    caption: "Rollers, 33 Aborn Street",
+    width: 720,
+    height: 1080,
+    focus: "50% 45%",
+  },
+  rollersBar: {
+    src: "/photos/rollers-bar.webp",
+    alt: "A bartender garnishes a row of cocktails with fresh mint at the bar at Rollers",
+    caption: "Behind the bar at Rollers",
+    width: 720,
+    height: 1080,
+    focus: "50% 60%",
+  },
+  rollersCocktails: {
+    src: "/photos/rollers-cocktails.webp",
+    alt: "A martini with olives and a watermelon cocktail raised over a table at Rollers",
+    caption: "Cocktails at Rollers",
+    width: 720,
+    height: 1080,
+    focus: "50% 35%",
+  },
   membersWatches: {
     src: "/photos/members-watches.webp",
     alt: "Members stack their wrists to show off a circle of Rolex watches",

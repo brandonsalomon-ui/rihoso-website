@@ -56,14 +56,19 @@ export const EVENTS: SocietyEvent[] = [
     rsvp: { slug: "capriccio-2026-11-24", closesOn: "2026-11-20" },
   },
   {
-    title: "Monthly Meetings Begin",
-    date: "January 2027",
-    endsOn: "2027-01-31",
-    time: "Date & time to be announced",
-    location: "Rhode Island",
+    title: "Save the Date: January Gathering at Rollers",
+    shortTitle: "January Gathering at Rollers",
+    date: "Tuesday, January 26, 2027",
+    endsOn: "2027-01-26",
+    time: "Evening · time to be announced",
+    location: "Rollers Sports Bar & Grill, 33 Aborn Street, Providence",
+    badge: "Save the Date",
     description:
-      "Starting in January 2027, RIHOSO will meet every month. Members will be the first to receive the date, time, and location.",
-    shortDescription: "Starting in January 2027, RIHOSO will meet every month.",
+      "Mark your calendar: RIHOSO opens 2027, and our new monthly meetings, at Rollers, the 80s-and-90s-inspired sports bar and grill in downtown Providence. Wear something from your collection and bring a friend who loves watches. A guest speaker, the evening's topic, and the theme will be announced here soon, and members will hear first.",
+    shortDescription:
+      "Our first gathering of 2027 at Rollers in downtown Providence. Guest speaker, topic, and theme coming soon.",
+    photos: [PHOTOS.rollersEntrance, PHOTOS.wristStack, PHOTOS.rollersCocktails, PHOTOS.membersWatches, PHOTOS.rollersBar],
+    link: { href: "/memberships", label: "Become a member to hear first" },
   },
 ];
 
