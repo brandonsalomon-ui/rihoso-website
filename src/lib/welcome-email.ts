@@ -1,22 +1,28 @@
 import "server-only";
 import { brandonCopy, escapeHtml } from "@/lib/email";
-import { todayInRI } from "@/lib/events";
+import { nextEvent, todayInRI } from "@/lib/events";
 
 /**
  * The welcome letter every new member gets the moment their $120 payment goes through.
  * Sent from membership@rihoso.com; replies land in that inbox.
  *
- * The Capriccio paragraph (and "See you on the 24th.") show only through the day of the meet-up,
- * so the letter never invites someone to an event that has already happened.
+ * The "Next gathering" paragraph (and "See you on the 26th.") come from the soonest upcoming
+ * dated event in src/lib/events.ts, so adding an event there updates this letter automatically,
+ * and it never invites someone to an event that has already happened. If nothing is scheduled,
+ * the paragraph is left out.
  * Edit the wording here — each string is one paragraph.
  */
 
-const CAPRICCIO_LAST_DAY = "2026-11-24";
+function ordinal(n: number) {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
 
 type Block = { title?: string; text: string; link?: { label: string; href: string } };
 
 function letter(firstName: string, base: string) {
-  const showMeetUp = todayInRI() <= CAPRICCIO_LAST_DAY;
+  const event = nextEvent();
   const blocks: Block[] = [
     { text: `Hi ${firstName},` },
     {
@@ -24,10 +30,17 @@ function letter(firstName: string, base: string) {
     },
     { text: "This is going to be an exciting year for RIHOSO, with a lot more on the calendar. Here's what's coming up:" },
   ];
-  if (showMeetUp) {
+  if (event) {
+    const rsvpOpen = event.rsvp && todayInRI() <= event.rsvp.closesOn;
+    const parts = [
+      `${event.date} (${event.time}) at ${event.location}.`,
+      event.shortDescription ?? event.description,
+      event.price ? `Admission: ${event.price}.` : "",
+      rsvpOpen ? "Please RSVP at" : event.price ? "Details, and the option to pay in advance, at" : "Details at",
+    ];
     blocks.push({
-      title: "Late Fall Members' Meet-Up",
-      text: "Tuesday, November 24, 7–9 PM, in the bar area at Capriccio in Providence. Bring a watch, meet fellow members and some of our watchmakers, and get a first look at the new RIHOSO Watch Exchange. Please RSVP at",
+      title: `Next gathering: ${event.shortTitle ?? event.title}`,
+      text: parts.filter(Boolean).join(" "),
       link: { label: "rihoso.com", href: `${base}/events` },
     });
   }
@@ -45,7 +58,11 @@ function letter(firstName: string, base: string) {
       text: "Every dollar RIHOSO raises goes back into the foundation, funding scholarships and our operations, so your membership directly supports the next generation of watchmakers.",
     },
     { text: "If you have ideas for events, topics, or anything you'd like to see from RIHOSO, just reply to this email. I read every one." },
-    { text: showMeetUp ? "Hope you're as excited as we are. See you on the 24th." : "Hope you're as excited as we are." }
+    {
+      text: event?.endsOn
+        ? `Hope you're as excited as we are. See you on the ${ordinal(Number(event.endsOn.slice(8, 10)))}.`
+        : "Hope you're as excited as we are.",
+    }
   );
   return blocks;
 }

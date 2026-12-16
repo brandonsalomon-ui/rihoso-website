@@ -107,6 +107,16 @@ export function upcomingEvents(now = new Date()) {
   return EVENTS.filter((e) => e.recurring || !e.endsOn || e.endsOn >= today);
 }
 
+/** The soonest dated event that hasn't happened yet (today counts), or null if none is scheduled. */
+export function nextEvent(now = new Date()) {
+  const today = todayInRI(now);
+  return (
+    EVENTS.filter((e) => !e.recurring && e.endsOn && e.endsOn >= today).sort((a, b) =>
+      a.endsOn! < b.endsOn! ? -1 : a.endsOn! > b.endsOn! ? 1 : 0
+    )[0] ?? null
+  );
+}
+
 /** Next first-Thursday-of-the-month meeting date, e.g. "Thursday, November 5". */
 export function nextMonthlyMeeting(now = new Date()) {
   const today = todayInRI(now);
