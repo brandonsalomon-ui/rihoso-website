@@ -240,6 +240,13 @@ export function Icon({ name, className }: { name: IconName; className?: string }
           <path d="M12 7v5l3 2" />
         </svg>
       );
+    case "ticket":
+      return (
+        <svg {...common}>
+          <path d="M3.5 7.5A1.5 1.5 0 015 6h14a1.5 1.5 0 011.5 1.5V10a2 2 0 000 4v2.5A1.5 1.5 0 0119 18H5a1.5 1.5 0 01-1.5-1.5V14a2 2 0 000-4z" />
+          <path d="M15 6v12" strokeDasharray="1.5 2" />
+        </svg>
+      );
     case "repeat":
       return (
         <svg {...common}>
@@ -322,6 +329,7 @@ export type IconName =
   | "calendar"
   | "clock"
   | "repeat"
+  | "ticket"
   | "users"
   | "mic"
   | "tools"

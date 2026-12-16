@@ -9,6 +9,8 @@ export type SocietyEvent = {
   endsOn?: string;
   time: string;
   location: string;
+  /** Admission shown with the event details, e.g. "$30 members · $60 nonmembers". */
+  price?: string;
   description: string;
   shortDescription?: string;
   recurring?: boolean;
@@ -62,13 +64,14 @@ export const EVENTS: SocietyEvent[] = [
     endsOn: "2027-01-26",
     time: "Evening · time to be announced",
     location: "Rollers Sports Bar & Grill, 33 Aborn Street, Providence",
+    price: "$30 members · $60 nonmembers",
     badge: "Save the Date",
     description:
       "Mark your calendar: RIHOSO opens 2027, and our new monthly meetings, at Rollers, the 80s-and-90s-inspired sports bar and grill in downtown Providence. Wear something from your collection and bring a friend who loves watches. A guest speaker, the evening's topic, and the theme will be announced here soon, and members will hear first.",
     shortDescription:
       "Our first gathering of 2027 at Rollers in downtown Providence. Guest speaker, topic, and theme coming soon.",
     photos: [PHOTOS.rollersEntrance, PHOTOS.wristStack, PHOTOS.rollersCocktails, PHOTOS.membersWatches, PHOTOS.rollersBar],
-    link: { href: "/memberships", label: "Become a member to hear first" },
+    link: { href: "/events#prepay", label: "Pay in advance" },
   },
 ];
 
