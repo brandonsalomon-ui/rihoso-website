@@ -37,7 +37,7 @@ export async function isMemberEmail(email: string) {
   return data === true;
 }
 
-async function sendEmail({
+export async function sendEmail({
   to,
   subject,
   paragraphs,
@@ -92,7 +92,7 @@ async function sendEmail({
 }
 
 /** Emails a 6-digit code to a member guest. Returns the code's id, which the form sends back with the code. */
-export async function sendMemberCode(rawEmail: string) {
+export async function sendMemberCode(rawEmail: string, purpose: "clinic" | "gathering" = "clinic") {
   const email = normalizeEmail(rawEmail);
   if (!EMAIL_RE.test(email) || email.length > 200) throw new UserError("Please enter the member's email address.");
 
@@ -112,7 +112,9 @@ export async function sendMemberCode(rawEmail: string) {
 
   if (!(await isMemberEmail(email))) {
     throw new UserError(
-      "We couldn't find an active RIHOSO membership for that email. Use the email the member signed up with, or book this guest at the standard rate."
+      purpose === "gathering"
+        ? "We couldn't find an active RIHOSO membership for that email. Use the email you signed up with, or pay the nonmember rate."
+        : "We couldn't find an active RIHOSO membership for that email. Use the email the member signed up with, or book this guest at the standard rate."
     );
   }
 
@@ -131,7 +133,9 @@ export async function sendMemberCode(rawEmail: string) {
     subject: `Your RIHOSO member code: ${code}`,
     paragraphs: [
       `Your RIHOSO member code is ${code}.`,
-      `Someone is booking a RIHOSO Watchmaking Clinic and listed you as a member guest, so you get the $${CLINIC_PRICE.memberCents / 100} member rate. Share this code with them, or enter it yourself if you're the one booking. It expires in ${CODE_TTL_MINUTES} minutes.`,
+      purpose === "gathering"
+        ? `Enter this code on rihoso.com to pay the member rate for RIHOSO monthly gatherings. It expires in ${CODE_TTL_MINUTES} minutes.`
+        : `Someone is booking a RIHOSO Watchmaking Clinic and listed you as a member guest, so you get the $${CLINIC_PRICE.memberCents / 100} member rate. Share this code with them, or enter it yourself if you're the one booking. It expires in ${CODE_TTL_MINUTES} minutes.`,
       "If you weren't expecting this, you can ignore this email — nothing happens without the code.",
     ],
   });
@@ -164,6 +168,18 @@ export async function verifyMemberCode(codeId: string, rawEmail: string, rawCode
   }
   await admin.from("clinic_member_codes").update({ verified_at: new Date().toISOString() }).eq("id", row.id);
   return { ok: true };
+}
+
+/** True if `codeId` is a code for `email` that was verified within the last few hours. */
+export async function isRecentlyVerifiedCode(codeId: string, rawEmail: string) {
+  if (!/^[0-9a-f-]{36}$/i.test(codeId)) return false;
+  const { data: code } = await createAdminClient()
+    .from("clinic_member_codes")
+    .select("email, verified_at")
+    .eq("id", codeId)
+    .maybeSingle();
+  const verifiedAt = code?.verified_at ? new Date(code.verified_at as string).getTime() : 0;
+  return !!code && code.email === normalizeEmail(rawEmail) && !!verifiedAt && Date.now() - verifiedAt <= VERIFIED_FOR_HOURS * 3600_000;
 }
 
 /* ───────────────────────── bookings ───────────────────────── */

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { finalizeClinicCheckout } from "@/lib/clinic-bookings";
 import { finalizeDonationCheckout } from "@/lib/donations";
+import { finalizeGatheringCheckout } from "@/lib/gathering-passes";
 import { finalizeMembershipCheckout } from "@/lib/memberships";
 import { finalizeCheckout } from "@/lib/orders";
 import { finalizePartnerCheckout } from "@/lib/repair-partners";
@@ -29,6 +30,7 @@ export async function POST(request: Request) {
       else if (session.metadata?.kind === "membership") await finalizeMembershipCheckout(session.id, siteUrl(request));
       else if (session.metadata?.kind === "repair_partner") await finalizePartnerCheckout(session.id, siteUrl(request));
       else if (session.metadata?.kind === "donation") await finalizeDonationCheckout(session.id);
+      else if (session.metadata?.kind === "gathering") await finalizeGatheringCheckout(session.id);
       else await finalizeCheckout(session.id, siteUrl(request));
     }
   } catch (err) {

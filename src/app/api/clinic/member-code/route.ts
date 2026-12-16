@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   const email = clean(data.email, 200);
   try {
     if (data.action === "send") {
-      const { codeId } = await sendMemberCode(email);
+      const { codeId } = await sendMemberCode(email, data.purpose === "gathering" ? "gathering" : "clinic");
       return NextResponse.json({ ok: true, codeId });
     }
     if (data.action === "verify") {

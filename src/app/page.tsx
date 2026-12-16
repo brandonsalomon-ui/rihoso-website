@@ -194,6 +194,12 @@ export default function HomePage() {
                 <Icon name="pin" className="w-4 h-4 text-gold-400/80" />
                 {event.location}
               </p>
+              {event.price && (
+                <p className="mt-1.5 flex items-center gap-1.5 text-cream-400 font-body text-sm">
+                  <Icon name="ticket" className="w-4 h-4 text-gold-400/80" />
+                  {event.price}
+                </p>
+              )}
               <p className="mt-4 text-cream-300 font-body leading-relaxed">
                 {event.shortDescription || event.description}
               </p>

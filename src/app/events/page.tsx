@@ -6,6 +6,9 @@ import { Icon, OrnamentDivider } from "@/components/ornaments";
 import PhotoGallery from "@/components/PhotoGallery";
 import { PHOTOS } from "@/lib/photos";
 import EventRsvp from "@/components/EventRsvp";
+import GatheringPrepay from "@/components/GatheringPrepay";
+import { dollars } from "@/lib/clinic";
+import { GATHERING_PRICE, openGatherings } from "@/lib/gatherings";
 import { nextMonthlyMeeting, todayInRI, upcomingEvents } from "@/lib/events";
 
 function dayLabel(iso: string) {
@@ -48,6 +51,7 @@ export default function EventsPage() {
   const events = upcomingEvents();
   const nextMeeting = events.some((e) => e.recurring) ? nextMonthlyMeeting() : null;
   const hasDated = events.some((e) => !e.recurring);
+  const prepayMonths = openGatherings(todayInRI());
 
   return (
     <>
@@ -127,6 +131,12 @@ export default function EventsPage() {
                       <Icon name="pin" className="w-4 h-4 text-gold-400" />
                       {event.location}
                     </span>
+                    {event.price && (
+                      <span className="inline-flex items-center gap-2">
+                        <Icon name="ticket" className="w-4 h-4 text-gold-400" />
+                        {event.price}
+                      </span>
+                    )}
                     {event.recurring && nextMeeting && (
                       <span className="inline-flex items-center gap-2 text-gold-300">
                         <Icon name="calendar" className="w-4 h-4" />
@@ -172,6 +182,27 @@ export default function EventsPage() {
 
         </div>
       </section>
+
+      {prepayMonths.length > 0 && (
+        <section id="prepay" className="py-20 sm:py-24 bg-forest-900 border-t border-gold-400/10 scroll-mt-20">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Reveal className="text-center mb-10">
+              <p className="text-gold-400 text-sm uppercase tracking-[0.3em]">Monthly Gatherings</p>
+              <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-cream-50">Pay for Gatherings in Advance</h2>
+              <OrnamentDivider className="mt-6" />
+              <p className="mt-6 text-lg text-cream-300 max-w-2xl mx-auto leading-relaxed">
+                Reserve your place at RIHOSO&apos;s monthly gatherings: {dollars(GATHERING_PRICE.memberCents)} per gathering for
+                members, {dollars(GATHERING_PRICE.standardCents)} for nonmembers. Tick the months you&apos;d like and pay once.
+              </p>
+            </Reveal>
+            <Reveal>
+              <div className="panel-lux rounded-2xl p-6 sm:p-10">
+                <GatheringPrepay months={prepayMonths} />
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       <section className="py-20 sm:py-24 bg-forest-900/60 border-t border-gold-400/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
