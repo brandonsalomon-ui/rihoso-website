@@ -82,6 +82,47 @@ export const PHOTOS = {
     height: 366,
     focus: "50% 50%",
   },
+  // The Capital Grille, Providence — photos from RIHOSO's own evenings there.
+  capitalGrilleReception: {
+    src: "/photos/capital-grille-reception.webp",
+    alt: "Guests gather around a long buffet of hors d'oeuvres and a tray of watches in a red-walled private dining room",
+    caption: "Reception at The Capital Grille",
+    width: 768,
+    height: 1024,
+    focus: "50% 55%",
+  },
+  capitalGrilleDiningRoom: {
+    src: "/photos/capital-grille-dining-room.webp",
+    alt: "A smiling group of members and guests line up for a photo beside a large abstract painting in the dining room",
+    caption: "Friends of the Society",
+    width: 1024,
+    height: 768,
+    focus: "50% 40%",
+  },
+  capitalGrilleFriends: {
+    src: "/photos/capital-grille-friends.webp",
+    alt: "Three members in jackets pose arm in arm in the private dining room",
+    caption: "Good company",
+    width: 768,
+    height: 1024,
+    focus: "50% 30%",
+  },
+  capitalGrilleWristCheck: {
+    src: "/photos/capital-grille-wrist-check.webp",
+    alt: "Three wrists meet over the striped carpet: two green-bezel Rolex models and a turquoise-dial watch",
+    caption: "Wrist check",
+    width: 768,
+    height: 1024,
+    focus: "50% 45%",
+  },
+  capitalGrilleLapelPin: {
+    src: "/photos/capital-grille-lapel-pin.webp",
+    alt: "A Rhode Island Horological Society enamel pin on the lapel of a grey linen jacket",
+    caption: "The Society pin",
+    width: 768,
+    height: 1024,
+    focus: "60% 60%",
+  },
   // Rollers Sports Bar & Grill photos — courtesy of Rollers (rollerspvd.com).
   rollersEntrance: {
     src: "/photos/rollers-entrance.webp",

@@ -73,6 +73,28 @@ export const EVENTS: SocietyEvent[] = [
     photos: [PHOTOS.rollersEntrance, PHOTOS.wristStack, PHOTOS.rollersCocktails, PHOTOS.membersWatches, PHOTOS.rollersBar],
     link: { href: "/events#prepay", label: "Pay in advance" },
   },
+  {
+    title: "Save the Date: February Gathering at The Capital Grille",
+    shortTitle: "February Gathering at The Capital Grille",
+    date: "Tuesday, February 23, 2027",
+    endsOn: "2027-02-23",
+    time: "7:00 – 9:00 PM",
+    location: "The Capital Grille, 10 Memorial Boulevard, Providence",
+    price: "$30 members · $60 nonmembers",
+    badge: "Save the Date",
+    description:
+      "Our February meeting moves to The Capital Grille in downtown Providence for an evening of fine watches and good company. Wear something from your collection, catch up with fellow collectors and watchmakers, and bring a friend who loves watches. More details on the evening will be announced here soon, and members will hear first.",
+    shortDescription:
+      "February's monthly meeting at The Capital Grille in downtown Providence. More details coming soon.",
+    photos: [
+      PHOTOS.capitalGrilleReception,
+      PHOTOS.capitalGrilleDiningRoom,
+      PHOTOS.capitalGrilleFriends,
+      PHOTOS.capitalGrilleWristCheck,
+      PHOTOS.capitalGrilleLapelPin,
+    ],
+    link: { href: "/events#prepay", label: "Pay in advance" },
+  },
 ];
 
 /** Today's date in Rhode Island as YYYY-MM-DD. */

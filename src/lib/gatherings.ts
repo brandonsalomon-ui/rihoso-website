@@ -25,7 +25,7 @@ const TBA = "Date and venue to be announced";
 // Fill in `details` (and set `payBy` to the gathering date) as each month is booked.
 export const MONTHLY_GATHERINGS: MonthlyGathering[] = [
   { slug: "2027-01", month: "January 2027", details: "Tuesday, January 26 · Rollers, Providence", payBy: "2027-01-26" },
-  { slug: "2027-02", month: "February 2027", details: TBA, payBy: "2027-02-28" },
+  { slug: "2027-02", month: "February 2027", details: "Tuesday, February 23 · The Capital Grille, Providence", payBy: "2027-02-23" },
   { slug: "2027-03", month: "March 2027", details: TBA, payBy: "2027-03-31" },
   { slug: "2027-04", month: "April 2027", details: TBA, payBy: "2027-04-30" },
   { slug: "2027-05", month: "May 2027", details: TBA, payBy: "2027-05-31" },
