@@ -47,7 +47,8 @@ function letter(firstName: string, base: string) {
   blocks.push(
     {
       title: "The Watch Exchange",
-      text: "launching this December. It's a watches-only marketplace on rihoso.com, and as a member you'll sell at a reduced 5% fee.",
+      text: "now open. It's a watches-only marketplace for buying and selling fine watches, and as a member you'll sell at a reduced 5% fee. Browse it at",
+      link: { label: "rihoso.com/marketplace", href: `${base}/marketplace` },
     },
     { title: "Monthly meetings", text: "starting in January 2027, we'll be getting together every month." },
     {
