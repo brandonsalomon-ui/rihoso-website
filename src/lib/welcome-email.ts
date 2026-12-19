@@ -1,51 +1,65 @@
 import "server-only";
 import { brandonCopy, escapeHtml } from "@/lib/email";
-import { todayInRI } from "@/lib/events";
+import { upcomingEvents } from "@/lib/events";
 
 /**
  * The welcome letter every new member gets the moment their $120 payment goes through.
  * Sent from membership@rihoso.com; replies land in that inbox.
  *
- * The Capriccio paragraph (and "See you on the 24th.") show only through the day of the meet-up,
- * so the letter never invites someone to an event that has already happened.
- * Edit the wording here — each string is one paragraph.
+ * "Here's what's coming up" lists the upcoming dated events straight from EVENTS in
+ * src/lib/events.ts — the same list the Events page shows — so adding a gathering there
+ * adds it to the letter, and past events drop off on their own.
+ * Edit the rest of the wording here — each string is one paragraph.
  */
-
-const CAPRICCIO_LAST_DAY = "2026-11-24";
 
 type Block = { title?: string; text: string; link?: { label: string; href: string } };
 
+function eventBlocks(): Block[] {
+  const dated = upcomingEvents().filter((e) => !e.recurring);
+  return dated.map((e) => ({
+    title: e.shortTitle ?? e.title,
+    text: [e.date, e.time, e.location].filter(Boolean).join(" · ") + (e.price ? `. ${e.price}.` : "."),
+  }));
+}
+
 function letter(firstName: string, base: string) {
-  const showMeetUp = todayInRI() <= CAPRICCIO_LAST_DAY;
+  const events = eventBlocks();
   const blocks: Block[] = [
     { text: `Hi ${firstName},` },
     {
       text: "Thank you for joining the Rhode Island Horological Society. Whether you're a lifelong collector, a working watchmaker, or just starting to fall for the craft, we're glad you're here.",
     },
-    { text: "This is going to be an exciting year for RIHOSO, with a lot more on the calendar. Here's what's coming up:" },
   ];
-  if (showMeetUp) {
+  if (events.length) {
+    blocks.push(
+      { text: "We get together every month, and as a member you pay half price. Here's what's coming up:" },
+      ...events,
+      {
+        text: "Full details, and the option to pay in advance for any of the 2027 gatherings, are on",
+        link: { label: "rihoso.com/events", href: `${base}/events` },
+      }
+    );
+  } else {
     blocks.push({
-      title: "Late Fall Members' Meet-Up",
-      text: "Tuesday, November 24, 7–9 PM, in the bar area at Capriccio in Providence. Bring a watch, meet fellow members and some of our watchmakers, and get a first look at the new RIHOSO Watch Exchange. Please RSVP at",
-      link: { label: "rihoso.com", href: `${base}/events` },
+      title: "Monthly gatherings",
+      text: "we get together every month, and as a member you pay half price. Dates and venues are posted on",
+      link: { label: "rihoso.com/events", href: `${base}/events` },
     });
   }
   blocks.push(
     {
       title: "The Watch Exchange",
-      text: "launching this December. It's a watches-only marketplace on rihoso.com, and as a member you'll sell at a reduced 5% fee.",
+      text: "our watches-only marketplace is open on rihoso.com, and as a member you sell at a reduced 5% fee.",
     },
-    { title: "Monthly meetings", text: "starting in January 2027, we'll be getting together every month." },
     {
       title: "Watchmaking Clinic",
-      text: "learn how a watch works and put one together alongside a RIHOSO watchmaker. Members pay $50 per person, and it makes a great holiday gift.",
+      text: "learn how a watch works and put one together alongside a RIHOSO watchmaker. Members pay $50 per person, and it makes a great gift.",
     },
     {
       text: "Every dollar RIHOSO raises goes back into the foundation, funding scholarships and our operations, so your membership directly supports the next generation of watchmakers.",
     },
     { text: "If you have ideas for events, topics, or anything you'd like to see from RIHOSO, just reply to this email. I read every one." },
-    { text: showMeetUp ? "Hope you're as excited as we are. See you on the 24th." : "Hope you're as excited as we are." }
+    { text: events.length ? "Hope you're as excited as we are. See you at our next gathering." : "Hope you're as excited as we are." }
   );
   return blocks;
 }
