@@ -75,7 +75,7 @@ export const EVENTS: SocietyEvent[] = [
     shortTitle: "An Evening with Mitchel Thompson of ONVA Watches",
     date: "Tuesday, January 26, 2027",
     endsOn: "2027-01-26",
-    time: "Evening · time to be announced",
+    time: "7:00 PM",
     location: "Rollers Sports Bar & Grill, 33 Aborn Street, Providence",
     price: "$30 members · $60 nonmembers",
     badge: "Guest Speaker",
