@@ -20,6 +20,17 @@ export type SocietyEvent = {
   photos?: Photo[];
   /** Optional call to action shown under the details. */
   link?: { href: string; label: string };
+  /** Guest speaker panel shown under the description. */
+  speaker?: {
+    name: string;
+    title: string;
+    photo: string;
+    heading: string;
+    text: string;
+    closing?: string;
+    links: { href: string; label: string }[];
+    photoCredit?: string;
+  };
   /** Turns on the RSVP form. `slug` keys the saved RSVPs; `closesOn` is the last day to RSVP (YYYY-MM-DD). */
   rsvp?: { slug: string; closesOn: string };
 };
@@ -58,19 +69,33 @@ export const EVENTS: SocietyEvent[] = [
     rsvp: { slug: "capriccio-2026-11-24", closesOn: "2026-11-20" },
   },
   {
-    title: "Save the Date: January Gathering at Rollers",
-    shortTitle: "January Gathering at Rollers",
+    title: "An Evening with Mitchel Thompson of ONVA Watches",
+    shortTitle: "An Evening with Mitchel Thompson of ONVA Watches",
     date: "Tuesday, January 26, 2027",
     endsOn: "2027-01-26",
     time: "Evening · time to be announced",
     location: "Rollers Sports Bar & Grill, 33 Aborn Street, Providence",
     price: "$30 members · $60 nonmembers",
-    badge: "Save the Date",
+    badge: "Guest Speaker",
     description:
-      "Mark your calendar: RIHOSO opens 2027, and our new monthly meetings, at Rollers, the 80s-and-90s-inspired sports bar and grill in downtown Providence. Wear something from your collection and bring a friend who loves watches. A guest speaker, the evening's topic, and the theme will be announced here soon, and members will hear first.",
+      "RIHOSO opens 2027 with one of our own. Master Watchmaker Mitchel Thompson will take us through how he became a watchmaker: his schooling, his career at the bench, and the exciting new chapter he's writing now with his own watch brand, ONVA.",
     shortDescription:
-      "Our first gathering of 2027 at Rollers in downtown Providence. Guest speaker, topic, and theme coming soon.",
-    photos: [PHOTOS.rollersEntrance, PHOTOS.wristStack, PHOTOS.rollersCocktails, PHOTOS.membersWatches, PHOTOS.rollersBar],
+      "Master Watchmaker Mitchel Thompson on how he became a watchmaker, his schooling and career, and his own new watch brand, ONVA.",
+    speaker: {
+      name: "Mitchel Thompson",
+      title: "Master Watchmaker · Owner of ONVA Watches",
+      photo: "/people/mitchel-thompson.webp",
+      heading: "Meet the ONVA Day Diver",
+      text:
+        "Designed in Rhode Island, the Day Diver is a 39mm automatic dive watch with a ceramic bezel, domed sapphire crystal and 200 meters of water resistance. The ONVA name comes from the French \"on y va,\" or \"let's go.\" Pre-orders are open, with delivery expected in March 2027.",
+      closing: "Wear something from your collection, bring a friend who loves watches, and come with questions.",
+      links: [
+        { href: "https://www.onvawatches.com/", label: "Visit ONVA Watches" },
+        { href: "https://www.instagram.com/watchcritic/", label: "Follow @watchcritic" },
+      ],
+      photoCredit: "Watch images courtesy of ONVA Watches",
+    },
+    photos: [PHOTOS.onvaWrist, PHOTOS.onvaWater, PHOTOS.onvaLume, PHOTOS.onvaFront, PHOTOS.onvaCaseback, PHOTOS.rollersEntrance],
     link: { href: "/events#prepay", label: "Pay in advance" },
   },
   {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -122,6 +123,36 @@ export default function EventsPage() {
                     {event.title}
                   </h2>
                   <p className="mt-3 text-cream-300 leading-relaxed">{event.description}</p>
+                  {event.speaker && (
+                    <div className="mt-6 rounded-xl border border-gold-400/25 bg-forest-950/40 p-5 sm:p-6">
+                      <div className="flex items-center gap-4">
+                        <span className="relative block w-20 h-20 shrink-0 overflow-hidden rounded-full border border-gold-400/60">
+                          <Image src={event.speaker.photo} alt={event.speaker.name} fill sizes="80px" className="object-cover" />
+                        </span>
+                        <div>
+                          <p className="font-display text-xl text-cream-50">{event.speaker.name}</p>
+                          <p className="mt-1 text-sm text-gold-300">{event.speaker.title}</p>
+                        </div>
+                      </div>
+                      <h3 className="mt-5 font-display text-lg text-gold-200">{event.speaker.heading}</h3>
+                      <p className="mt-2 text-cream-300 leading-relaxed">{event.speaker.text}</p>
+                      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                        {event.speaker.links.map((l) => (
+                          <a
+                            key={l.href}
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-gold-400 hover:text-gold-300 transition-colors"
+                          >
+                            {l.label}
+                            <Icon name="arrow" className="w-4 h-4" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {event.speaker?.closing && <p className="mt-5 text-cream-300 leading-relaxed">{event.speaker.closing}</p>}
                   <div className="mt-5 pt-5 border-t border-gold-400/10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream-300">
                     <span className="inline-flex items-center gap-2">
                       <Icon name="clock" className="w-4 h-4 text-gold-400" />
@@ -148,9 +179,10 @@ export default function EventsPage() {
                     <PhotoGallery
                       className="mt-6"
                       photos={event.photos}
-                      layout={["row-span-2", "md:col-span-2", "row-span-2", "", "col-span-2 md:col-span-1"]}
+                      layout={["row-span-2", "md:col-span-2", "row-span-2", "", event.photos.length > 5 ? "" : "col-span-2 md:col-span-1", "md:col-span-4"]}
                     />
                   )}
+                  {event.speaker?.photoCredit && <p className="mt-3 text-xs text-cream-300/70">{event.speaker.photoCredit}</p>}
                   {event.rsvp && (
                     <EventRsvp
                       slug={event.rsvp.slug}
