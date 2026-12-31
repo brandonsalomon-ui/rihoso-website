@@ -84,6 +84,9 @@ export type NewsletterSection = {
 
 export const PHOTO_BUCKET = "newsletter-photos";
 
+/** Issues that go to the whole mailing list. Every other issue goes to members and event RSVPs only. */
+export const WHOLE_LIST_ISSUES: ReadonlySet<string> = new Set(["2027-01"]);
+
 export function issueMonthLabel(issueDate: string) {
   const [y, m] = issueDate.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });

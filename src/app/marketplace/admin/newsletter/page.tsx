@@ -5,7 +5,7 @@ import ExchangeNav from "@/components/exchange/ExchangeNav";
 import NewsletterEditor from "@/components/admin/NewsletterEditor";
 import { todayInRI } from "@/lib/events";
 import { issueProblems, listAllIssues, newsletterPhotoUrl } from "@/lib/newsletter";
-import { issueMonthLabel } from "@/lib/newsletter-sections";
+import { WHOLE_LIST_ISSUES, issueMonthLabel } from "@/lib/newsletter-sections";
 import { isAdmin } from "@/lib/orders";
 import { getUser } from "@/lib/supabase/server";
 
@@ -59,6 +59,7 @@ export default async function NewsletterAdminPage({ searchParams }: { searchPara
               <h1 className="font-display text-3xl text-cream-50">The RIHOSO Monthly</h1>
               <p className="text-sm text-cream-400 mt-1">
                 The writer drafts each issue around the 25th. Add photos, edit anything, then approve. Approved issues email members, and everyone who RSVP&apos;d to an event, at 9 AM on the 1st.
+                {selected && WHOLE_LIST_ISSUES.has(selected.slug) && ` The ${issueMonthLabel(selected.issue_date)} issue goes to everyone on the mailing list.`}
               </p>
             </div>
             <Link href="/marketplace/admin" className="text-sm text-cream-300 hover:text-gold-300">← Back to admin</Link>

@@ -7,6 +7,7 @@ import {
   GROUP_LABEL,
   PHOTO_BUCKET,
   SECTIONS,
+  WHOLE_LIST_ISSUES,
   issueMonthLabel,
   sectionDef,
   type NewsletterPhoto,
@@ -179,11 +180,14 @@ function para(text: string, style = "font-size:16px;line-height:1.6;margin:0 0 1
     .join("");
 }
 
-/** Who a newsletter email goes to. Guests are event RSVPs who aren't members: their link opens this issue for them. */
-export type NewsletterRecipient = { email: string; name: string; guest?: boolean };
+/** Who a newsletter email goes to. `guest`: not a member, gets a pass to this one issue. `rsvp`: a guest who RSVP'd to an event. */
+export type NewsletterRecipient = { email: string; name: string; guest?: boolean; rsvp?: boolean };
 
 /** The teaser email: an opener, a blurb (and photo) per section, and a button to read the full issue on rihoso.com. */
 export function renderNewsletterEmail(issue: Newsletter, person: NewsletterRecipient, base: string, test = false) {
+  const guestReason = person.rsvp
+    ? "You're receiving this because you RSVP'd to a RIHOSO event,"
+    : "You're receiving this because you're on the RIHOSO mailing list,";
   const issueUrl = person.guest
     ? `${base}/newsletter/${issue.slug}?${newsletterGuestParams(person.email, issue.slug)}`
     : `${base}/newsletter/${issue.slug}`;
@@ -239,7 +243,7 @@ export function renderNewsletterEmail(issue: Newsletter, person: NewsletterRecip
       ${button("Read the full issue")}
       <p style="font-size:13px;line-height:1.5;color:#666;text-align:center;margin:0 0 8px">${
         person.guest
-          ? `You're receiving this because you RSVP'd to a RIHOSO event, so this month's full issue is on us. <a href="${escapeHtml(`${base}/memberships`)}" style="color:#8a6d1f">Become a member</a> to get every issue, monthly meetings and more.`
+          ? `${guestReason} so this month's full issue is on us. <a href="${escapeHtml(`${base}/memberships`)}" style="color:#8a6d1f">Become a member</a> to get every issue, monthly meetings and more.`
           : "The full newsletter is for members. Sign in at rihoso.com with this email address; we'll send you a one-time code, no password needed."
       }</p>
     </div>
@@ -256,7 +260,7 @@ export function renderNewsletterEmail(issue: Newsletter, person: NewsletterRecip
     .map((s) => `${sectionDef(s.key)!.label.toUpperCase()}: ${s.title}\n${s.blurb}`)
     .join("\n\n");
   const access = person.guest
-    ? `You're receiving this because you RSVP'd to a RIHOSO event, so this month's full issue is on us. Become a member to get every issue: ${base}/memberships`
+    ? `${guestReason} so this month's full issue is on us. Become a member to get every issue: ${base}/memberships`
     : "The full newsletter is for members. Sign in at rihoso.com with this email address.";
   const text = `${greeting}\n\n${issue.intro.trim()}\n\nRead the full issue: ${issueUrl}\n\n${textItems}\n\n${access}\n\n—\nRhode Island Horological Society\n${POSTAL()}\nUnsubscribe: ${unsubUrl}`;
 
@@ -278,25 +282,27 @@ export function renderNewsletterEmail(issue: Newsletter, person: NewsletterRecip
 
 /**
  * Who an issue goes to: every current member, plus everyone who RSVP'd to a RIHOSO event (as a guest, with a
- * link that opens this issue), plus Brandon's copy. Unsubscribed people are left out.
+ * link that opens this issue), plus Brandon's copy. Issues in WHOLE_LIST_ISSUES also go to everyone else on the
+ * mailing list, as guests. Unsubscribed people are left out.
  */
-export async function newsletterRecipients() {
+export async function newsletterRecipients(slug: string) {
+  const wholeList = WHOLE_LIST_ISSUES.has(slug);
   const people = await loadDirectory();
   const to: NewsletterRecipient[] = [];
   let skipped = 0;
   for (const p of people) {
     const member = isMember(p);
-    if (!member && p.events.length === 0) continue;
+    if (!wholeList && !member && p.events.length === 0) continue;
     if (p.unsubscribed) {
       skipped++;
       continue;
     }
-    to.push({ email: p.email, name: p.name, guest: !member });
+    to.push({ email: p.email, name: p.name, guest: !member, rsvp: !member && p.events.length > 0 });
   }
   for (const email of brandonCopy()) {
     if (!to.some((p) => p.email === email.toLowerCase())) to.push({ email: email.toLowerCase(), name: "Brandon Salomon" });
   }
-  return { to, skipped };
+  return { to, skipped, label: wholeList ? "Everyone on the list" : "Current members and event RSVPs" };
 }
 
 /**
@@ -316,7 +322,7 @@ export async function sendNewsletter(issueId: string, base: string, sentBy: stri
   const issue = hydrate(claimed);
 
   try {
-    const list = await newsletterRecipients();
+    const list = await newsletterRecipients(issue.slug);
     const to = list.to;
     const month = issueMonthLabel(issue.issue_date);
     const { data: campaign, error } = await admin
@@ -327,7 +333,7 @@ export async function sendNewsletter(issueId: string, base: string, sentBy: stri
         cta_label: "Read the full issue",
         cta_url: `${base}/newsletter/${issue.slug}`,
         audience: `newsletter:${issue.slug}`,
-        audience_label: `Current members and event RSVPs — ${NEWSLETTER_NAME}`,
+        audience_label: `${list.label} — ${NEWSLETTER_NAME}`,
         sent_by: sentBy,
         recipient_count: to.length,
         skipped_unsubscribed: list.skipped,
