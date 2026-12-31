@@ -80,9 +80,9 @@ export const EVENTS: SocietyEvent[] = [
     price: "$30 members · $60 nonmembers",
     badge: "Guest Speaker",
     description:
-      "RIHOSO opens 2027 with one of our own. Master Watchmaker Mitchel Thompson will take us through how he became a watchmaker: his schooling, his career at the bench, and the exciting new chapter he's writing now with his own watch brand, ONVA.",
+      "RIHOSO opens 2027 with one of our own. Master Watchmaker Mitchel Thompson will take us through how he became a watchmaker: his schooling, his career at the bench, and the exciting new chapter he's writing now with his own watch brand, ONVA. The evening also features a wine and beer tasting with light snacks from Rollers.",
     shortDescription:
-      "Master Watchmaker Mitchel Thompson on how he became a watchmaker, his schooling and career, and his own new watch brand, ONVA.",
+      "Master Watchmaker Mitchel Thompson on how he became a watchmaker, his schooling and career, and his own new watch brand, ONVA. Plus a wine and beer tasting with light snacks from Rollers.",
     host: {
       name: "Rollers Sports Bar & Grill",
       links: [
