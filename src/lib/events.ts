@@ -100,6 +100,7 @@ export const EVENTS: SocietyEvent[] = [
       closing: "Wear something from your collection, bring a friend who loves watches, and come with questions.",
       links: [
         { href: "https://www.onvawatches.com/", label: "Visit ONVA Watches" },
+        { href: "https://www.instagram.com/onvawatches/", label: "Follow @onvawatches" },
         { href: "https://www.instagram.com/watchcritic/", label: "Follow @watchcritic" },
       ],
       photoCredit: "Watch images courtesy of ONVA Watches",
