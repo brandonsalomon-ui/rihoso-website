@@ -20,6 +20,8 @@ export type SocietyEvent = {
   photos?: Photo[];
   /** Optional call to action shown under the details. */
   link?: { href: string; label: string };
+  /** Venue hosting the event, shown under the photos with its links. */
+  host?: { name: string; links: { href: string; label: string }[] };
   /** Guest speaker panel shown under the description. */
   speaker?: {
     name: string;
@@ -81,6 +83,13 @@ export const EVENTS: SocietyEvent[] = [
       "RIHOSO opens 2027 with one of our own. Master Watchmaker Mitchel Thompson will take us through how he became a watchmaker: his schooling, his career at the bench, and the exciting new chapter he's writing now with his own watch brand, ONVA.",
     shortDescription:
       "Master Watchmaker Mitchel Thompson on how he became a watchmaker, his schooling and career, and his own new watch brand, ONVA.",
+    host: {
+      name: "Rollers Sports Bar & Grill",
+      links: [
+        { href: "https://www.rollerspvd.com/", label: "Visit Rollers" },
+        { href: "https://www.instagram.com/rollers_pvd/", label: "Follow @rollers_pvd" },
+      ],
+    },
     speaker: {
       name: "Mitchel Thompson",
       title: "Master Watchmaker · Owner of ONVA Watches",
@@ -95,7 +104,7 @@ export const EVENTS: SocietyEvent[] = [
       ],
       photoCredit: "Watch images courtesy of ONVA Watches",
     },
-    photos: [PHOTOS.onvaWrist, PHOTOS.onvaWater, PHOTOS.onvaLume, PHOTOS.onvaFront, PHOTOS.onvaCaseback, PHOTOS.rollersEntrance],
+    photos: [PHOTOS.onvaWrist, PHOTOS.onvaWater, PHOTOS.onvaLume, PHOTOS.onvaFront, PHOTOS.onvaCaseback, PHOTOS.rollersExterior],
     link: { href: "/events#prepay", label: "Pay in advance" },
   },
   {

@@ -132,6 +132,14 @@ export const PHOTOS = {
     height: 1080,
     focus: "50% 45%",
   },
+  rollersExterior: {
+    src: "/photos/rollers-exterior.webp",
+    alt: "The brick front of Rollers Sports Bar & Grill in downtown Providence, with its red sign and sidewalk tables",
+    caption: "Rollers, 33 Aborn Street",
+    width: 1200,
+    height: 801,
+    focus: "30% 70%",
+  },
   rollersBar: {
     src: "/photos/rollers-bar.webp",
     alt: "A bartender garnishes a row of cocktails with fresh mint at the bar at Rollers",

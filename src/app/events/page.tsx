@@ -179,10 +179,31 @@ export default function EventsPage() {
                     <PhotoGallery
                       className="mt-6"
                       photos={event.photos}
-                      layout={["row-span-2", "md:col-span-2", "row-span-2", "", event.photos.length > 5 ? "" : "col-span-2 md:col-span-1", "md:col-span-4"]}
+                      layout={["row-span-2", "md:col-span-2", "row-span-2", "", event.photos.length > 5 ? "" : "col-span-2 md:col-span-1", "md:col-span-4 md:row-span-2"]}
                     />
                   )}
                   {event.speaker?.photoCredit && <p className="mt-3 text-xs text-cream-300/70">{event.speaker.photoCredit}</p>}
+                  {event.host && (
+                    <div className="mt-6 pt-5 border-t border-gold-400/10">
+                      <p className="text-cream-300">
+                        Hosted by <span className="font-display text-lg text-cream-50">{event.host.name}</span>
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+                        {event.host.links.map((l) => (
+                          <a
+                            key={l.href}
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-gold-400 hover:text-gold-300 transition-colors"
+                          >
+                            {l.label}
+                            <Icon name="arrow" className="w-4 h-4" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   {event.rsvp && (
                     <EventRsvp
                       slug={event.rsvp.slug}
