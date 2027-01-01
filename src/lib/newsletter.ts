@@ -7,6 +7,7 @@ import {
   GROUP_LABEL,
   PHOTO_BUCKET,
   SECTIONS,
+  PUBLIC_ISSUES,
   WHOLE_LIST_ISSUES,
   issueMonthLabel,
   sectionDef,
@@ -188,7 +189,7 @@ export function renderNewsletterEmail(issue: Newsletter, person: NewsletterRecip
   const guestReason = person.rsvp
     ? "You're receiving this because you RSVP'd to a RIHOSO event,"
     : "You're receiving this because you're on the RIHOSO mailing list,";
-  const issueUrl = person.guest
+  const issueUrl = person.guest && !PUBLIC_ISSUES
     ? `${base}/newsletter/${issue.slug}?${newsletterGuestParams(person.email, issue.slug)}`
     : `${base}/newsletter/${issue.slug}`;
   const month = issueMonthLabel(issue.issue_date);
@@ -243,8 +244,10 @@ export function renderNewsletterEmail(issue: Newsletter, person: NewsletterRecip
       ${button("Read the full issue")}
       <p style="font-size:13px;line-height:1.5;color:#666;text-align:center;margin:0 0 8px">${
         person.guest
-          ? `${guestReason} so this month's full issue is on us. <a href="${escapeHtml(`${base}/memberships`)}" style="color:#8a6d1f">Become a member</a> to get every issue, monthly meetings and more.`
-          : "The full newsletter is for members. Sign in at rihoso.com with this email address; we'll send you a one-time code, no password needed."
+          ? `${guestReason} and the full issue is free to read. <a href="${escapeHtml(`${base}/memberships`)}" style="color:#8a6d1f">Become a member</a> for monthly meetings, exclusive events and more.`
+          : PUBLIC_ISSUES
+            ? "Know someone who loves watches? Forward this email. The full issue is free to read, no sign-in needed."
+            : "The full newsletter is for members. Sign in at rihoso.com with this email address; we'll send you a one-time code, no password needed."
       }</p>
     </div>
     <div style="padding:16px 28px 24px;border-top:1px solid #e8e0d0;font-size:12px;color:#777;line-height:1.5">
@@ -260,8 +263,10 @@ export function renderNewsletterEmail(issue: Newsletter, person: NewsletterRecip
     .map((s) => `${sectionDef(s.key)!.label.toUpperCase()}: ${s.title}\n${s.blurb}`)
     .join("\n\n");
   const access = person.guest
-    ? `${guestReason} so this month's full issue is on us. Become a member to get every issue: ${base}/memberships`
-    : "The full newsletter is for members. Sign in at rihoso.com with this email address.";
+    ? `${guestReason} and the full issue is free to read. Become a member for monthly meetings, exclusive events and more: ${base}/memberships`
+    : PUBLIC_ISSUES
+      ? "Know someone who loves watches? Forward this email. The full issue is free to read, no sign-in needed."
+      : "The full newsletter is for members. Sign in at rihoso.com with this email address.";
   const text = `${greeting}\n\n${issue.intro.trim()}\n\nRead the full issue: ${issueUrl}\n\n${textItems}\n\n${access}\n\n—\nRhode Island Horological Society\n${POSTAL()}\nUnsubscribe: ${unsubUrl}`;
 
   return {

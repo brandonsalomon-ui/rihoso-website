@@ -21,7 +21,12 @@ export function isStripeConfigured() {
 
 export function siteUrl(request?: Request) {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
-  if (request) return new URL(request.url).origin;
+  if (request) {
+    const url = new URL(request.url);
+    // Vercel Cron calls the production site on its private *.vercel.app address. Links in the emails it sends must use rihoso.com.
+    if (process.env.VERCEL_ENV === "production" && url.hostname.endsWith(".vercel.app")) return "https://rihoso.com";
+    return url.origin;
+  }
   return "https://rihoso.com";
 }
 
