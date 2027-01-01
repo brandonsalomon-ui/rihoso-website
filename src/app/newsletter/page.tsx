@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { listAllIssues, listSentIssues, NEWSLETTER_NAME, newsletterReader } from "@/lib/newsletter";
-import { issueMonthLabel } from "@/lib/newsletter-sections";
+import { PUBLIC_ISSUES, issueMonthLabel } from "@/lib/newsletter-sections";
 
 export const metadata: Metadata = {
   title: "The RIHOSO Monthly",
-  description: "RIHOSO's members-only monthly newsletter: new releases, watch events, makers, brands, repairs and the good life.",
+  description: "RIHOSO's monthly newsletter: new releases, watch events, makers, brands, repairs and the good life.",
 };
 export const dynamic = "force-dynamic";
 
@@ -19,13 +19,13 @@ export default async function NewsletterIndex() {
   return (
     <>
       <PageHero
-        eyebrow="Members Only"
+        eyebrow={PUBLIC_ISSUES ? "Free to Read" : "Members Only"}
         title={NEWSLETTER_NAME}
         subtitle="Each month: new releases, watch events around the world, a watchmaker, an independent and a major brand, a local store, repair notes, and our picks for the table, the glass and the road."
       />
       <section className="py-16 sm:py-20 bg-forest-800">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          {!reader.user && (
+          {!PUBLIC_ISSUES && !reader.user && (
             <div className="rounded-xl border border-gold-400/20 bg-forest-900/60 p-8 text-center">
               <h2 className="font-display text-2xl text-cream-50">Members, sign in to read</h2>
               <p className="mt-3 text-cream-300">Use the email address your membership is under. We&apos;ll email you a one-time code, no password needed.</p>
@@ -35,7 +35,7 @@ export default async function NewsletterIndex() {
               </div>
             </div>
           )}
-          {reader.user && !reader.member && (
+          {!PUBLIC_ISSUES && reader.user && !reader.member && (
             <div className="rounded-xl border border-gold-400/20 bg-forest-900/60 p-8 text-center">
               <h2 className="font-display text-2xl text-cream-50">The newsletter is for RIHOSO members</h2>
               <p className="mt-3 text-cream-300">
@@ -47,9 +47,9 @@ export default async function NewsletterIndex() {
             </div>
           )}
 
-          {(reader.member || !reader.user) && (
-            <div className={reader.user ? "" : "mt-14"}>
-              <h2 className="text-gold-400 uppercase tracking-[0.25em] text-xs mb-4">{reader.member ? "All issues" : "Recent issues"}</h2>
+          {(PUBLIC_ISSUES || reader.member || !reader.user) && (
+            <div className={PUBLIC_ISSUES || reader.user ? "" : "mt-14"}>
+              <h2 className="text-gold-400 uppercase tracking-[0.25em] text-xs mb-4">{PUBLIC_ISSUES || reader.member ? "All issues" : "Recent issues"}</h2>
               {issues.length === 0 ? (
                 <p className="text-cream-300">The first issue arrives December 1, 2026.</p>
               ) : (

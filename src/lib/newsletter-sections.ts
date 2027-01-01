@@ -84,6 +84,9 @@ export type NewsletterSection = {
 
 export const PHOTO_BUCKET = "newsletter-photos";
 
+/** While true, anyone can read sent issues on rihoso.com, no sign-in. Set to false to make them members-only again. */
+export const PUBLIC_ISSUES: boolean = true;
+
 /** Issues that go to the whole mailing list. Every other issue goes to members and event RSVPs only. */
 export const WHOLE_LIST_ISSUES: ReadonlySet<string> = new Set(["2027-01"]);
 

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import NewsletterIssue, { IssueContents } from "@/components/NewsletterIssue";
 import PageHero from "@/components/PageHero";
 import { getIssueBySlug, issueProblems, NEWSLETTER_NAME, newsletterReader } from "@/lib/newsletter";
-import { issueMonthLabel } from "@/lib/newsletter-sections";
+import { PUBLIC_ISSUES, issueMonthLabel } from "@/lib/newsletter-sections";
 import { verifyNewsletterGuest } from "@/lib/member-mail";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const issue = await getIssueBySlug(params.slug);
   if (!issue || issue.status !== "sent") return { title: NEWSLETTER_NAME, robots: { index: false } };
-  return { title: `${NEWSLETTER_NAME} — ${issueMonthLabel(issue.issue_date)}`, description: issue.title, robots: { index: false } };
+  return { title: `${NEWSLETTER_NAME} — ${issueMonthLabel(issue.issue_date)}`, description: issue.title, robots: { index: PUBLIC_ISSUES } };
 }
 
 export default async function NewsletterIssuePage({
@@ -28,14 +28,14 @@ export default async function NewsletterIssuePage({
   const month = issueMonthLabel(issue.issue_date);
   const next = `/newsletter/${issue.slug}`;
   // Event RSVPs get the issue by email with a pass that opens this one issue for them.
-  const guest = !reader.member && issue.status === "sent" && Boolean(verifyNewsletterGuest(searchParams.g, searchParams.t, issue.slug));
+  const guest = !reader.member && issue.status === "sent" && (PUBLIC_ISSUES || Boolean(verifyNewsletterGuest(searchParams.g, searchParams.t, issue.slug)));
 
   if (guest) {
     return (
       <>
         <div className="bg-gold-400/15 border-b border-gold-400/30 text-cream-100 text-sm">
           <div className="max-w-5xl mx-auto px-4 py-3">
-            <strong>You&apos;re reading this issue as a guest of RIHOSO.</strong> Members get every issue, monthly meetings and more.{" "}
+            <strong>Welcome to {NEWSLETTER_NAME}.</strong> Members also get monthly meetings, exclusive events and member pricing.{" "}
             <Link href="/memberships#join" className="underline text-gold-300">Become a member</Link>
           </div>
         </div>
